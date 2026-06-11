@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Sarthak Universe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09090f;
+            --text: #fff;
+            --card: rgba(255, 255, 255, .08);
+            --accent: #7dd3fc;
+        }
+
+        body.light {
+            --bg: #f8fafc;
+            --text: #111;
+            --card: rgba(255, 255, 255, .7);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hero h1,
+        .section h2,
+        .card h3 {
+            font-family: 'Sora', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        .aurora {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(125, 211, 252, .15), transparent 30%),
+                radial-gradient(circle at 80% 30%, rgba(168, 85, 247, .15), transparent 35%),
+                radial-gradient(circle at 50% 80%, rgba(59, 130, 246, .12), transparent 35%);
+            animation: move 15s infinite alternate;
+            z-index: -2;
+        }
+
+        @keyframes move {
+            from {
+                transform: translateY(-20px)
+            }
+
+            to {
+                transform: translateY(20px)
+            }
+        }
+
+        .glow {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .06);
+            filter: blur(60px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .top {
+            display: flex;
+            justify-content: flex-end
+        }
+
+        button {
+            border: none;
+            padding: 10px 14px;
+            border-radius: 12px;
+            cursor: pointer
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            box-shadow:
+                0 0 30px rgba(125, 211, 252, 0.25),
+                0 0 60px rgba(125, 211, 252, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            letter-spacing: -0.04em;
+            font-weight: 700;
+        }
+
+        .typing {
+            color: var(--accent);
+            font-weight: 600;
+            height: 28px;
+            /* Fixed height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .typing::after {
+            content: "|";
+            margin-left: 2px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .subtitle {
+            max-width: 600px
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 24px;
+            background: var(--card);
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .section {
+            margin: 50px 0
+        }
+
+        .section h2 {
+            margin-bottom: 20px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(18px);
+            border-radius: 24px;
+            padding: 24px;
+            transition: .3s;
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 12px
+        }
+
+        .now li {
+            margin: 12px 0"
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            opacity: .8
+        }
+
+        .card h3 i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            transition: 0.3s ease;
+        }
+
+        .card:hover h3 i {
+            transform: scale(1.15);
+        }
+
+        .card h3 i {
+            color: var(--accent);
+        }
+
+        .section h2 i {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 2.2rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="aurora"></div>
+    <div class="glow" id="glow"></div>
+
+    <div class="container">
+        <div class="top">
+            <button onclick="document.body.classList.toggle('light')">☀️ / 🌙</button>
+        </div>
+
+        <section class="hero" id="home">
+            <img src="profile.jpg" alt="Sarthak" class="avatar">
+            <h1>Sarthak Chumbalkar</h1>
+            <div class="typing" id="typing"></div>
+            <p class="subtitle">
+                Computer Engineer 💻 | Hybrid Athlete 💪<br>
+                Tech • Fitness • FPV • Travel • Creativity
+            </p>
+            <p>Building projects, building strength, building memories.</p>
+            <a class="cta" href="#explore">Explore My Universe ↓</a>
+        </section>
+
+        <section class="section" id="explore">
+            <h2><i class="fa-solid fa-compass"></i> Featured</h2>
+            <div class="grid">
+                <a class="card" href="https://youtube.com/@sarthakchumbalkar2108" target="_blank">
+                    <h3><i class="fa-brands fa-youtube"></i> Sarthak Chumbalkar</h3>
+                    <p>Travel • Fitness • Lifestyle</p>
+                </a>
+
+                <a class="card" href="https://www.instagram.com/creativesarthak_/" target="_blank">
+                    <h3><i class="fa-brands fa-instagram"></i> Instagram</h3>
+                    <p>Daily moments & reels</p>
+                </a>
+
+                <a class="card" href="https://github.com/creative-sarthak" target="_blank">
+                    <h3><i class="fa-brands fa-github"></i> GitHub</h3>
+                    <p>Projects & experiments</p>
+                </a>
+
+                <a class="card" href="https://in.linkedin.com/in/sarthak-chumbalkar-pune" target="_blank">
+                    <h3><i class="fa-brands fa-linkedin"></i> LinkedIn</h3>
+                    <p>Professional journey</p>
+                </a>
+            </div>
+        </section>
+
+
+
+        <section class="section">
+            <h2><i class="fa-solid fa-bolt"></i> Right Now</h2>
+            <div class="card">
+                <ul class="now">
+                    <li>🏋️ Training consistently</li>
+                    <li>🎥 Editing travel films</li>
+                    <li>💻 Building cool projects</li>
+                    <li>⚙️ Open for Freelance Work</li>
+                    <li>🚁 Learning FPV</li>
+                </ul>
+            </div>
+        </section>
+
+
+        <section class="section">
+            <h2><i class="fa-solid fa-layer-group"></i> Creator Universe</h2>
+            <div class="grid">
+                <a class="card" href="mailto:sarthakchumbalkar2007@gmail.com">
+                    <h3><i class="fa-solid fa-envelope"></i> Contact</h3>
+                    <p>Let's connect</p>
+                </a>
+
+                <a class="card" href="https://www.youtube.com/@creativesarthak" target="_blank">
+                    <h3><i class="fa-brands fa-youtube"></i> Creative Sarthak</h3>
+                    <p>Art & drawings</p>
+                    <span class="badge">Archive</span>
+                </a>
+
+                <a class="card" href="https://www.youtube.com/@creativesarthak_2.0" target="_blank">
+                    <h3><i class="fa-brands fa-youtube"></i> Creative Sarthak 2.0</h3>
+                    <p>Tech experiments</p>
+                    <span class="badge">Archive</span>
+                </a>
+
+            </div>
+        </section>
+
+        <div class="footer">
+            Made with ☕ by Sarthak • Last Updated: June 2026
+        </div>
+
+    </div>
+
+    <script>
+
+        // Always start from the top on reload
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Always start from the top
+            if ("scrollRestoration" in history) {
+                history.scrollRestoration = "manual";
+            }
+
+            // Remove hash from URL if present
+            if (window.location.hash) {
+                history.replaceState(null, null, window.location.pathname);
+            }
+
+            // Scroll to top after everything loads
+            requestAnimationFrame(() => {
+                window.scrollTo({
+                    top: 0,
+                    left: 0,
+                    behavior: "instant"
+                });
+            });
+        });
+
+        const words = ["Engineer", "Athlete", "Creator", "Explorer"];
+        let i = 0, j = 0, del = false;
+        setInterval(() => {
+            const el = document.getElementById("typing");
+            const w = words[i];
+            el.textContent = w.slice(0, j);
+            if (!del) { j++; if (j > w.length) del = true; }
+            else { j--; if (j < 0) { del = false; i = (i + 1) % words.length; j = 0; } }
+        }, 120);
+
+        document.addEventListener("mousemove", e => {
+            const g = document.getElementById("glow");
+            g.style.left = (e.clientX - 125) + "px";
+            g.style.top = (e.clientY - 125) + "px";
+        });
+    </script>
+
+</body>
+
+</html>
